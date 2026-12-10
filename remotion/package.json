@@ -1,0 +1,22 @@
+{
+  "name": "novachrono-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "render:frames": "remotion render src/index.ts MangaTouchSequence out/frames --sequence --image-format=png --overwrite",
+    "render:mp4": "remotion render src/index.ts MangaTouchSequence ../public/video/section4-touch.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --overwrite"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.1",
+    "typescript": "5.8.2"
+  },
+  "allowScripts": {
+    "esbuild@0.25.0": true
+  }
+}

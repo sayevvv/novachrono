@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVACHRONO</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5.5' fill='%231d1d1f'/%3E%3Ccircle cx='9.2' cy='12' r='2.7' fill='%23f5f5f7'/%3E%3Ccircle cx='14.8' cy='12' r='2.7' fill='%23f5f5f7'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta
+      name="description"
+      content="NOVACHRONO — An interactive WebGL editorial tribute to Julius Novachrono & Lucius Zogratis, by SAYEV."
+    />
+    <meta property="og:title" content="NOVACHRONO" />
+    <meta
+      property="og:description"
+      content="An interactive WebGL editorial experience exploring Julius Novachrono — 28th Wizard King — and Lucius Zogratis."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair:opsz,wdth,wght@5..1200,87.5,500;5..1200,87.5,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html.is-loading,
+      html.is-loading body {
+        overflow: hidden;
+      }
+      .site-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        background-color: #f5f5f7;
+        color: #232325;
+        opacity: 1;
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s step-end;
+      }
+      .site-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Lightweight Pure-SVG Initial Loader (Julius Novachrono's Coverless Grimoire Outline) -->
+    <div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-label="Loading NOVACHRONO">
+      <svg
+        class="site-loader__grimoire"
+        viewBox="0 0 240 180"
+        width="210"
+        height="158"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <!-- Subtle rotating Time-Magic chronometer halo -->
+        <g class="site-loader__halo" stroke="currentColor" stroke-linecap="round">
+          <circle cx="120" cy="90" r="76" stroke-width="0.75" stroke-opacity="0.24" stroke-dasharray="2 6" />
+          <circle cx="120" cy="90" r="67" stroke-width="0.65" stroke-opacity="0.14" />
+          <path d="M120 10v6M120 164v6M40 90h6M194 90h6" stroke-width="0.9" stroke-opacity="0.34" />
+        </g>
+
+        <!-- Julius Novachrono's coverless circular fanned grimoire outline -->
+        <g
+          class="site-loader__pages"
+          stroke="currentColor"
+          stroke-width="1.35"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <!-- Open vertical spine slit -->
+          <path class="site-loader__stroke s-0" pathLength="100" d="M118 52V129M122 52V129" />
+
+          <!-- Upper back fan crown (left & right) -->
+          <path class="site-loader__stroke s-1" pathLength="100" d="M118 52C110 38 96 34 83 38" />
+          <path class="site-loader__stroke s-1" pathLength="100" d="M122 52C130 38 144 34 157 38" />
+          <path class="site-loader__stroke s-2" pathLength="100" d="M118 53C102 37 79 37 63 47L65 113" />
+          <path class="site-loader__stroke s-2" pathLength="100" d="M122 53C138 37 161 37 177 47L175 113" />
+
+          <!-- Outer curved silhouette leaves (wind-bent upper corners) -->
+          <path
+            class="site-loader__stroke s-3"
+            pathLength="100"
+            d="M117 55C94 41 65 44 52 57C50 78 51 102 56 122C67 115 82 115 96 121"
+          />
+          <path
+            class="site-loader__stroke s-3"
+            pathLength="100"
+            d="M123 55C146 41 175 44 188 57C190 78 189 102 184 122C173 115 158 115 144 121"
+          />
+
+          <!-- Mid-front fanned leaves -->
+          <path
+            class="site-loader__stroke s-4"
+            pathLength="100"
+            d="M117 57C96 48 74 53 65 66C64 87 65 108 69 128C82 121 98 121 113 128"
+          />
+          <path
+            class="site-loader__stroke s-4"
+            pathLength="100"
+            d="M123 57C144 48 166 53 175 66C176 87 175 108 171 128C158 121 142 121 127 128"
+          />
+
+          <!-- Front-facing sweeping pages -->
+          <path
+            class="site-loader__stroke s-5"
+            pathLength="100"
+            d="M117 59C100 55 85 61 79 73C78 93 79 113 83 134C95 127 106 127 117 130"
+          />
+          <path
+            class="site-loader__stroke s-5"
+            pathLength="100"
+            d="M123 59C140 55 155 61 161 73C162 93 161 113 157 134C145 127 134 127 123 130"
+          />
+
+          <!-- Innermost front leaves framing the open spine -->
+          <path
+            class="site-loader__stroke s-6"
+            pathLength="100"
+            d="M118 61C108 61 99 67 96 78C95 97 96 116 99 136C106 131 112 130 118 131"
+          />
+          <path
+            class="site-loader__stroke s-6"
+            pathLength="100"
+            d="M122 61C132 61 141 67 144 78C145 97 144 116 141 136C134 131 128 130 122 131"
+          />
+        </g>
+
+        <!-- Single subtle turning page accent -->
+        <path
+          class="site-loader__turn"
+          d="M120 58C114 48 105 46 98 51C97 73 98 99 101 124C108 120 114 121 120 126"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <p class="site-loader__text">things take time.</p>
+    </div>
+
+    <!-- Post-Load Blurred Audio Onboarding -->
+    <div
+      class="audio-onboard"
+      id="audio-onboard"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="audio-onboard-title"
+    >
+      <div class="audio-onboard__inner">
+        <h2 class="audio-onboard__title" id="audio-onboard-title">Turn on audio?</h2>
+        <div class="audio-onboard__actions">
+          <button
+            type="button"
+            class="audio-onboard__btn audio-onboard__btn--primary"
+            id="audio-onboard-enable"
+          >
+            Turn on
+          </button>
+          <button
+            type="button"
+            class="audio-onboard__btn audio-onboard__btn--skip"
+            id="audio-onboard-skip"
+          >
+            Skip
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Layer 1 (z-index: 1, BELOW the WebGL circular motion): End-to-End Serif Span + Bottom Character -->
+    <div class="hero-backdrop" id="hero-backdrop">
+      <div class="hero-wordmark" id="hero-wordmark">
+        <span class="hero-wordmark__span" id="hero-wordmark-span">NOVACHRONO</span>
+      </div>
+      <div class="hero-character" id="hero-character">
+        <canvas
+          id="hero-character-img"
+          width="1024"
+          height="576"
+          class="hero-character__img"
+          role="img"
+          aria-label="Julius Novachrono holding out his hand"
+        ></canvas>
+      </div>
+    </div>
+
+    <!-- Layer 1B (z-index: 1, BELOW the WebGL2 orbiting pages): Section 2 Monumental Editorial Typography -->
+    <div class="orbit-backdrop" id="orbit-backdrop" aria-hidden="true">
+      <div class="orbit-typo orbit-typo--top" id="orbit-typo-top">
+        <span class="orbit-typo__line">28<span class="orbit-typo__ord">th</span><span class="orbit-typo__gap"></span>WIZARD</span>
+        <p class="orbit-typo__bio">
+          <span class="orbit-typo__bio-lead">Time Magic user, talented from birth.</span>
+          Gifted with a coverless grimoire and boundless magic, Julius Novachrono rose to become
+          the Clover Kingdom’s 28th Wizard King. He believed every spell, every memory, and every
+          heartbeat was his alone.
+        </p>
+      </div>
+      <div class="orbit-typo orbit-typo--bottom" id="orbit-typo-bottom">
+        <span class="orbit-typo__line">KING</span>
+      </div>
+    </div>
+
+    <!-- Layer 1C (z-index: 1, BELOW the WebGL2 3D Pages Globe): Section 5 ZOGRATIS Dark Stage + Lucius -->
+    <div class="zogratis-backdrop" id="zogratis-backdrop" aria-hidden="true">
+      <div class="zogratis-wordmark" id="zogratis-wordmark">
+        <span class="zogratis-wordmark__span" id="zogratis-wordmark-span">ZOGRATIS</span>
+      </div>
+      <div class="zogratis-subtitle" id="zogratis-subtitle">
+        <span class="zogratis-subtitle__text">The Wizard Emperor</span>
+      </div>
+      <div class="zogratis-character" id="zogratis-character">
+        <canvas
+          id="zogratis-character-img"
+          width="1024"
+          height="576"
+          class="zogratis-character__img"
+          role="img"
+          aria-label="Lucius Zogratis reaching over Earth"
+        ></canvas>
+      </div>
+    </div>
+
+    <!-- Layer 2 (z-index: 5, ABOVE the wordmark, character & back thumb): Transparent Full-Viewport WebGL2 Stage -->
+    <canvas id="story-scene" class="story-scene" aria-hidden="true"></canvas>
+
+    <!-- Layer 3 (z-index: 8, IN FRONT OF the circular motion): Extracted 4 Foreground Fingers for 3D Depth -->
+    <div class="hero-fingers-front" id="hero-fingers-front" aria-hidden="true">
+      <img
+        src="/character/julius-fingers-front.png"
+        alt=""
+        class="hero-character__img"
+        decoding="async"
+      />
+    </div>
+
+    <!-- Layer 3B (z-index: 8, IN FRONT OF the 3D Pages Globe): Lucius's Cupped Fingers & Thumb for 3D Depth -->
+    <div class="zogratis-hand-front" id="zogratis-hand-front" aria-hidden="true">
+      <div class="zogratis-character" id="zogratis-hand-front-inner">
+        <img
+          src="/character/lucius-hand-front.png"
+          alt=""
+          class="zogratis-character__img"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <!-- Layer 4 (z-index: 16, ABOVE Section 4 & Section 5): Center Sumi-e Ink Spread Transition Canvas -->
+    <canvas id="ink-spread-canvas" class="ink-spread-canvas" aria-hidden="true"></canvas>
+
+    <!-- Section 3 Sequential Storyline Subtitle (Cards 1..6 ending on "...ME.", hidden before Section 4) -->
+    <div class="editorial-caption" id="editorial-caption" aria-live="polite" aria-hidden="true">
+      <p class="editorial-caption__body" id="editorial-caption-body"></p>
+    </div>
+
+    <!-- Interactive Hero Credit (below NOVACHRONO bottom-left, redirects to LinkedIn) -->
+    <a
+      id="hero-credit"
+      class="hero-credit"
+      href="https://www.linkedin.com/in/shamilcoy"
+      aria-label="By SAYEV — LinkedIn"
+    >
+      <span class="hero-credit__text">By SAYEV</span>
+    </a>
+
+    <!-- Fixed Right-Edge Interactive Scroll Ruler -->
+    <div class="scroll-ruler" id="scroll-ruler" aria-hidden="true">
+      <canvas class="scroll-ruler__canvas" id="scroll-ruler-canvas"></canvas>
+    </div>
+
+    <!-- Main Pinned 3-Section Story + Company Footer -->
+    <main class="home" id="top">
+      <div class="story" id="story">
+        <span class="story__mark" id="studio"></span>
+
+        <div class="story__stage is-told" id="story-stage">
+          <!-- SECTION 1: HERO (Pure visual stage — circular motion collides over wordmark & character) -->
+          <section class="hero is-on" id="section-hero" aria-label="NOVACHRONO Hero"></section>
+
+          <!-- SECTION 2: PURE 3D TILTED ANGLED PAGES WALL (No text) -->
+          <section class="library" id="section-profile" aria-label="Archive Wall">
+            <div class="library__frame layout-container">
+              <div class="library__wall" id="library-wall" data-story="wall" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: FULL-PAGE EDITORIAL MASONRY SEQUENCE (Spanned across full viewport) -->
+          <section class="categories" id="section-disciplines" aria-label="NOVACHRONO Editorial Archive">
+            <div class="categories__cards" id="categories-cards" data-story="categories" aria-hidden="true"></div>
+          </section>
+
+          <!-- SECTION 4: REMOTION 4-SECOND SCROLL-LINKED MANGA SEQUENCE (Julius -> Forehead Touch -> Lucius) -->
+          <section class="touch-stage" id="section-touch" aria-label="NOVACHRONO Forehead Touch Sequence">
+            <video
+              id="touch-video"
+              class="touch-stage__video"
+              muted
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+          </section>
+
+          <!-- SECTION 5: ZOGRATIS DARK STAGE + COMPLETE 3D PAGES GLOBE -->
+          <section class="zogratis-stage" id="section-zogratis" aria-label="ZOGRATIS 3D Pages Globe"></section>
+        </div>
+
+        <!-- Scroll Spacer driving Lenis + ScrollTrigger -->
+        <div class="story__room" id="story-room"></div>
+      </div>
+
+      <!-- Closing Contact Page -->
+      <section class="start" id="contact" aria-labelledby="contact-title">
+        <div class="start__simple">
+          <h2 class="start__heading" id="contact-title">Interested?</h2>
+          <p class="start__line">
+            <a
+              class="start__link"
+              href="https://www.instagram.com/abdul.sayev"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@abdul.sayev</a
+            >
+            <span class="start__muted">on instagram</span>
+          </p>
+          <p class="start__line">
+            <a
+              class="start__link"
+              href="https://www.linkedin.com/in/shamilcoy"
+              target="_blank"
+              rel="noopener noreferrer"
+              >linkedin.com/in/shamilcoy</a
+            >
+            <span class="start__muted">on linkedin</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
