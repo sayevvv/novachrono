@@ -53,21 +53,42 @@ export class SoundDirectionEngine {
   private lastFlipAt = 0;
   private lastOmenAt = 0;
 
-  constructor() {
+  private readonly toggleBtn: HTMLButtonElement | null;
+  private readonly labelEl: HTMLElement | null;
+
+  constructor(toggleBtn: HTMLButtonElement | null = null) {
+    this.toggleBtn = toggleBtn;
+    this.labelEl = toggleBtn?.querySelector('.sound-toggle__label') ?? null;
+
+    this.toggleBtn?.addEventListener('click', () => {
+      void this.toggle();
+    });
+
     // Respect tab visibility so background music never lingers when switching tabs
     document.addEventListener('visibilitychange', () => {
       this.tabHidden = document.hidden;
       this.applyMasterGain(0.35);
     });
+
+    this.syncButtonUI();
   }
 
   public isEnabled(): boolean {
     return this.enabled;
   }
 
+  public async toggle(): Promise<void> {
+    if (this.enabled) {
+      this.disable();
+    } else {
+      await this.enable();
+    }
+  }
+
   public async enable(): Promise<void> {
     if (this.enabled) return;
     this.enabled = true;
+    this.syncButtonUI();
     await this.ensureStarted();
     this.applyMasterGain(0.9);
     if (this.lastState) {
@@ -79,6 +100,7 @@ export class SoundDirectionEngine {
     if (!this.enabled) return;
     this.enabled = false;
     this.applyMasterGain(0.45);
+    this.syncButtonUI();
   }
 
   private ensureContext(): AudioContext | null {
@@ -266,6 +288,11 @@ export class SoundDirectionEngine {
     this.lastState = state;
     this.lastFooterFade = footerFade;
 
+    const onDarkStage =
+      ((state.touchFade > 0.65 && state.touchProgress >= 0.45) || state.inkProgress >= 0.48) &&
+      footerFade < 0.62;
+    this.toggleBtn?.classList.toggle('is-dark', onDarkStage);
+
     const nowMs = performance.now();
 
     if (this.enabled && this.loopsStarted) {
@@ -313,6 +340,19 @@ export class SoundDirectionEngine {
     this.prevOver = state.over;
     this.prevTouchProgress = state.touchProgress;
     this.prevInkProgress = state.inkProgress;
+  }
+
+  private syncButtonUI() {
+    if (!this.toggleBtn) return;
+    this.toggleBtn.classList.toggle('is-active', this.enabled);
+    this.toggleBtn.setAttribute('aria-pressed', this.enabled ? 'true' : 'false');
+    this.toggleBtn.setAttribute(
+      'aria-label',
+      this.enabled ? 'Turn sound off' : 'Turn sound on'
+    );
+    if (this.labelEl) {
+      this.labelEl.textContent = this.enabled ? 'SOUND ON' : 'SOUND OFF';
+    }
   }
 
   public dispose() {

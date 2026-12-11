@@ -159,14 +159,14 @@
       aria-labelledby="audio-onboard-title"
     >
       <div class="audio-onboard__inner">
-        <h2 class="audio-onboard__title" id="audio-onboard-title">Turn on audio?</h2>
+        <h2 class="audio-onboard__title" id="audio-onboard-title">Please turn your sound on</h2>
         <div class="audio-onboard__actions">
           <button
             type="button"
             class="audio-onboard__btn audio-onboard__btn--primary"
             id="audio-onboard-enable"
           >
-            Turn on
+            Yes
           </button>
           <button
             type="button"
@@ -273,6 +273,20 @@
     >
       <span class="hero-credit__text">By SAYEV</span>
     </a>
+
+    <!-- Bottom-Left Sound Toggle (revealed after audio onboarding) -->
+    <button
+      type="button"
+      id="sound-toggle"
+      class="sound-toggle"
+      aria-pressed="false"
+      aria-label="Toggle NOVACHRONO sound"
+    >
+      <span class="sound-toggle__bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="sound-toggle__label">SOUND OFF</span>
+    </button>
 
     <!-- Fixed Right-Edge Interactive Scroll Ruler -->
     <div class="scroll-ruler" id="scroll-ruler" aria-hidden="true">

@@ -60,13 +60,14 @@ async function bootstrap() {
   const onboardEl = document.getElementById('audio-onboard');
   const onboardEnableBtn = document.getElementById('audio-onboard-enable');
   const onboardSkipBtn = document.getElementById('audio-onboard-skip');
+  const soundToggleBtn = document.getElementById('sound-toggle') as HTMLButtonElement | null;
   const loadStartMs = performance.now();
 
   const scrollRuler = new TickRuler(scrollRulerCanvas, 'right');
   const scrollVideo = new ScrollVideoController(touchSectionEl, touchVideoEl);
   const inkSpread = new InkSpreadTransition(inkSpreadCanvas);
   const choreo = new TextChoreography();
-  const soundEngine = new SoundDirectionEngine();
+  const soundEngine = new SoundDirectionEngine(soundToggleBtn);
 
   let unitPx = 1.4 * window.innerHeight;
   let cachedStoryBottom = 1;
@@ -112,6 +113,7 @@ async function bootstrap() {
     }
     onboardEl.classList.remove('is-visible');
     onboardEl.classList.add('is-dismissed');
+    soundToggleBtn?.classList.add('is-ready');
     document.documentElement.classList.remove('is-loading');
     layoutStory();
     lenisRef?.start();
